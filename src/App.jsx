@@ -349,7 +349,7 @@ function App() {
 
       <main>
         <div className="service-notice" role="status">
-          Service notice: Users may experience outages from 11/23 to 12/09, 2026.
+          Reminder: do not post any personal/private wifis like home wifis
         </div>
 
         <section className="hero">
