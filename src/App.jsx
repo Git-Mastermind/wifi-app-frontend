@@ -39,6 +39,18 @@ async function apiRequest(path, options = {}) {
 
 function WifiCard({ wifi, onVote, busy }) {
   const [revealed, setRevealed] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  async function copyPassword() {
+    if (!wifi.password) return;
+
+    try {
+      await navigator.clipboard.writeText(wifi.password);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
     <article className="wifi-card">
@@ -57,13 +69,24 @@ function WifiCard({ wifi, onVote, busy }) {
             {revealed ? (wifi.password || "No password provided") : "••••••••••••"}
           </div>
         </div>
-        <button
-          className="button button-soft reveal-button"
-          onClick={() => setRevealed((value) => !value)}
-          type="button"
-        >
-          {revealed ? "Hide" : "Reveal"}
-        </button>
+        <div className="password-actions">
+          <button
+            className="button button-soft reveal-button"
+            onClick={() => setRevealed((value) => !value)}
+            type="button"
+          >
+            {revealed ? "Hide" : "Reveal"}
+          </button>
+          <button
+            className="button button-soft reveal-button"
+            onClick={copyPassword}
+            type="button"
+            disabled={!wifi.password}
+            aria-label={`Copy password for ${wifi.name || "this network"}`}
+          >
+            {copied ? "Copied!" : "Copy password"}
+          </button>
+        </div>
       </div>
 
       <div className="card-footer">
@@ -348,10 +371,6 @@ function App() {
       </header>
 
       <main>
-        <div className="service-notice" role="status">
-          Reminder: do not post any personal/private wifis like home wifis
-        </div>
-
         <section className="hero">
           <div className="eyebrow"><span className="eyebrow-line" /> LOCAL CONNECTIONS, SHARED RESPONSIBLY</div>
           <h1>Local Wi-Fi<br /><span>unlocked.</span></h1>
@@ -610,10 +629,6 @@ function App() {
         <a className="brand footer-brand" href="#"><span className="brand-mark"><span>⌁</span></span><span>opensignal<span className="brand-dot">.</span></span></a>
         <span>Community-powered guest Wi-Fi directory</span>
         <span>Built with care <span className="footer-star">✳</span></span>
-        <div className="footer-credit">
-          <span>A creation of Eshan Jha</span>
-          <span>Tesla STEM High School</span>
-        </div>
       </footer>
     </div>
   );

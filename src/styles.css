@@ -17,7 +17,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
 button, input { font: inherit; }
-button { cursor: pointer; }
+button { cursor: pointer; }w
 .app-shell { min-height: 100vh; overflow: hidden; }
 .topbar {
   height: 76px; max-width: 1180px; margin: 0 auto; padding: 0 34px;
@@ -37,7 +37,6 @@ button { cursor: pointer; }
 .button:disabled { opacity: .55; cursor: wait; transform: none; }
 .top-submit span { font-size: 17px; margin-right: 4px; vertical-align: -1px; }
 main { max-width: 1060px; margin: 0 auto; padding: 0 34px; }
-.service-notice { margin: 0 auto 20px; padding: 10px 14px; border: 1px solid #e2ece3; border-radius: 8px; background: #edf4ee; color: #526a59; font-size: 11px; text-align: center; }
 .hero { padding: 84px 0 62px; text-align: center; }
 .eyebrow, .section-kicker { font: 500 10px 'DM Mono', monospace; letter-spacing: 1.6px; color: var(--green); }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
@@ -88,6 +87,7 @@ h1 span { color: var(--green); }
 .button-soft { background: white; border: 1px solid #dfe7df; color: #526a59; }
 .button-soft:hover { background: #f3f7f3; }
 .reveal-button { padding: 7px 12px; font-size: 11px; flex-shrink: 0; }
+.password-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 15px; }
 .vote-counts { display: flex; gap: 12px; color: #8c9890; font: 11px 'DM Mono', monospace; }
 .vote-actions { display: flex; gap: 7px; }
@@ -188,16 +188,5 @@ footer { border-top: 1px solid #e5eae5; max-width: 1180px; margin: 0 auto; min-h
   .moderation-actions .button { flex: 1; }
   .trust-strip { margin-bottom: 42px; }
   footer { padding: 20px 18px; gap: 12px; flex-wrap: wrap; }
-  .footer-credit { align-items: flex-start; text-align: left; }
   footer > span:nth-child(2) { order: 3; width: 100%; }
-}
-
-.footer-credit {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
-  color: #9aa39d;
-  font-size: 11px;
-  text-align: right;
 }
